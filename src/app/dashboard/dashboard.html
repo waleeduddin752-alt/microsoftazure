@@ -1,0 +1,144 @@
+@if (currentUser(); as user) {
+
+  <section class="welcome-section">
+    <div>
+      <h1>Welcome, {{ user.name }}!</h1>
+      <p>
+        Welcome to your student dashboard.
+        <br>
+        Manage your profile and view your selected courses.
+      </p>
+    </div>
+
+    <div class="welcome-badge">✨ Student Account</div>
+  </section>
+
+  <h2 class="section-title">Dashboard Overview</h2>
+
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon">{{ initials }}</div>
+      <h3>{{ user.name }}</h3>
+      <p>Student Name</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">📚</div>
+      <h3>{{ courseCount }}</h3>
+      <p>Selected Courses</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">✅</div>
+      <h3>Active</h3>
+      <p>Account Status</p>
+    </div>
+
+  </div>
+
+  <div class="content-grid">
+
+    <div class="panel">
+
+      <div class="panel-heading">
+        <div class="panel-heading-icon">👤</div>
+        <div>
+          <h3>Personal Information</h3>
+          <p>Your account details</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-label">Full Name</div>
+        <div class="info-value">{{ user.name }}</div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-label">Father Name</div>
+        <div class="info-value">{{ user.fatherName }}</div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-label">Email Address</div>
+        <div class="info-value">{{ user.email }}</div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-label">Phone Number</div>
+        <div class="info-value">{{ user.phone }}</div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-label">Gender</div>
+        <div class="info-value">{{ user.gender }}</div>
+      </div>
+
+    </div>
+
+    <div class="panel">
+
+      <div class="panel-heading">
+        <div class="panel-heading-icon">🎓</div>
+        <div>
+          <h3>Account Information</h3>
+          <p>Academic overview</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-label">Roll Number</div>
+        <div class="info-value">{{ user.rollNumber }}</div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-label">Class</div>
+        <div class="info-value">{{ user.studentClass }}</div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-label">Account Type</div>
+        <div class="info-value">Student Account</div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-label">Learning Status</div>
+        <div class="info-value">Active Student</div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-label">Total Selected Courses</div>
+        <div class="info-value">{{ courseCount }}</div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <section class="panel">
+
+    <div class="panel-heading">
+      <div class="panel-heading-icon">📚</div>
+      <div>
+        <h3>My Selected Courses</h3>
+        <p>Courses selected during registration</p>
+      </div>
+    </div>
+
+    @if (courseCount > 0) {
+      <div class="courses-grid">
+        @for (course of user.courses; track course) {
+          <div class="dashboard-course">
+            <div class="course-icon">{{ iconFor(course) }}</div>
+            <h4>{{ course }}</h4>
+            <span>Selected Course</span>
+          </div>
+        }
+      </div>
+    } @else {
+      <p class="empty-note">No courses selected yet.</p>
+    }
+
+  </section>
+
+}

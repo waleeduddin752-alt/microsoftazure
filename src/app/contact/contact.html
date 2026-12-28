@@ -1,0 +1,112 @@
+<section class="page-hero">
+  <h1>Contact Us</h1>
+  <p>
+    Have a question about a course or your account? Send us a message and our
+    team will get back to you.
+  </p>
+</section>
+
+<div class="contact-grid">
+
+  <div class="info-column">
+
+    <div class="info-card">
+      <div class="info-icon">📧</div>
+      <div>
+        <h3>Email</h3>
+        <p>support&#64;studentportal.com</p>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-icon">📞</div>
+      <div>
+        <h3>Phone</h3>
+        <p>+92 21 1234 5678</p>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-icon">📍</div>
+      <div>
+        <h3>Address</h3>
+        <p>Student Portal Campus, Main Road, Karachi, Pakistan</p>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-icon">🕒</div>
+      <div>
+        <h3>Working Hours</h3>
+        <p>Monday to Friday, 9:00 AM – 6:00 PM</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="form-card">
+
+    <h2>Send a Message</h2>
+
+    <form (ngSubmit)="submit()" novalidate>
+
+      <div class="input-box">
+        <label for="contactName">Your Name</label>
+        <input
+          id="contactName"
+          type="text"
+          name="name"
+          [(ngModel)]="name"
+          placeholder="Enter your name"
+          required
+        >
+      </div>
+
+      <div class="input-box">
+        <label for="contactEmail">Email Address</label>
+        <input
+          id="contactEmail"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="Enter your email"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="input-box">
+        <label for="contactSubject">Subject</label>
+        <input
+          id="contactSubject"
+          type="text"
+          name="subject"
+          [(ngModel)]="subject"
+          placeholder="What is this about?"
+          required
+        >
+      </div>
+
+      <div class="input-box">
+        <label for="contactMessage">Message</label>
+        <textarea
+          id="contactMessage"
+          name="message"
+          [(ngModel)]="message"
+          placeholder="Write your message here..."
+          rows="5"
+          required
+        ></textarea>
+      </div>
+
+      <button type="submit">Send Message</button>
+
+    </form>
+
+    @if (feedback) {
+      <p class="message" [class.error]="isError">{{ feedback }}</p>
+    }
+
+  </div>
+
+</div>

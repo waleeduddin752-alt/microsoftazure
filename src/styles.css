@@ -1,0 +1,234 @@
+/* ================= GLOBAL THEME — AURORA ================= */
+
+:root {
+  /* Brand palette */
+  --color-primary: #7c3aed;
+  --color-primary-deep: #4c1d95;
+  --color-secondary: #db2777;
+  --color-accent: #f59e0b;
+  --color-info: #0891b2;
+  --color-success: #059669;
+  --color-danger: #e11d48;
+
+  /* Surfaces */
+  --color-text: #0f172a;
+  --color-text-soft: #344054;
+  --color-muted: #64748b;
+  --color-border: #e6e3f4;
+  --color-bg: #f7f5ff;
+  --color-card: #ffffff;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #6d28d9 0%, #a855f7 50%, #db2777 100%);
+  --gradient-hero: linear-gradient(118deg, #4c1d95 0%, #7c3aed 35%, #c026d3 68%, #ec4899 100%);
+  --gradient-logo: linear-gradient(135deg, #6366f1 0%, #a855f7 55%, #ec4899 100%);
+  --gradient-cool: linear-gradient(135deg, #06b6d4 0%, #6366f1 100%);
+  --gradient-sun: linear-gradient(135deg, #f59e0b 0%, #f43f5e 100%);
+
+  /* Effects */
+  --shadow-card: 0 2px 6px rgba(15, 23, 42, 0.04), 0 14px 34px rgba(76, 29, 149, 0.08);
+  --shadow-hover: 0 22px 46px rgba(124, 58, 237, 0.2);
+  --shadow-hero: 0 20px 45px rgba(109, 40, 217, 0.32);
+  --ring-focus: 0 0 0 4px rgba(124, 58, 237, 0.16);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(950px 540px at 92% -12%, rgba(168, 85, 247, 0.18), transparent 62%),
+    radial-gradient(820px 500px at -12% 22%, rgba(236, 72, 153, 0.12), transparent 58%),
+    radial-gradient(760px 540px at 55% 112%, rgba(14, 165, 233, 0.1), transparent 60%),
+    linear-gradient(180deg, #fbf9ff 0%, #f4f1fd 100%);
+  background-attachment: fixed;
+  color: var(--color-text);
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+::selection {
+  background: rgba(168, 85, 247, 0.26);
+  color: var(--color-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ================= SHARED PAGE HERO ================= */
+
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 42px 38px;
+  margin-bottom: 30px;
+  border-radius: var(--radius-lg);
+  background: var(--gradient-hero);
+  background-size: 180% 180%;
+  animation: gradient-pan 16s ease infinite;
+  color: #ffffff;
+  box-shadow: var(--shadow-hero);
+}
+
+.page-hero::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -70px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.page-hero::after {
+  content: '';
+  position: absolute;
+  bottom: -90px;
+  left: -50px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.page-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.page-hero h1 {
+  margin: 0 0 10px;
+  font-size: 33px;
+  font-weight: 800;
+}
+
+.page-hero p {
+  margin: 0;
+  max-width: 680px;
+  color: #f5e9ff;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+@keyframes gradient-pan {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-hero {
+    padding: 28px 22px;
+  }
+
+  .page-hero h1 {
+    font-size: 25px;
+  }
+
+  .page-hero p {
+    font-size: 14px;
+  }
+}
+
+/* ================= PAGE TRANSITION ================= */
+
+app-root main > * {
+  animation: page-enter 0.4s ease both;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= CUSTOM SCROLLBAR ================= */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid var(--color-bg);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #c4b5fd, #f0abfc);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #a78bfa, #e879f9);
+}
+
+/* ================= REDUCED MOTION ================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

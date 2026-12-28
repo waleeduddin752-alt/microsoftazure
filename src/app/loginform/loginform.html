@@ -1,0 +1,50 @@
+<div class="container">
+
+  <h2>Student Login</h2>
+
+  <p class="subtitle">Login to your account</p>
+
+  <form (ngSubmit)="login()" novalidate>
+
+    <div class="input-box">
+      <label for="loginEmail">Email Address</label>
+      <input
+        id="loginEmail"
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="Enter your email"
+        autocomplete="email"
+        required
+      >
+    </div>
+
+    <div class="input-box">
+      <label for="loginPassword">Password</label>
+      <input
+        id="loginPassword"
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        placeholder="Enter your password"
+        autocomplete="current-password"
+        required
+      >
+    </div>
+
+    <button type="submit" [disabled]="isSubmitting()">
+      {{ isSubmitting() ? 'Logging in...' : 'Login' }}
+    </button>
+
+  </form>
+
+  @if (message()) {
+    <p class="message" [class.error]="isError()">{{ message() }}</p>
+  }
+
+  <p class="auth-link">
+    Don't have an account?
+    <a routerLink="/registration">Register Now</a>
+  </p>
+
+</div>
